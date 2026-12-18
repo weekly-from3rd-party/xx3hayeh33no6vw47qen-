@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noai,noimageai">
+<title>教養の麓-生物｜このサイトについて</title>
+<meta name="claude:search" content="参考書「教養の麓-生物」の公開サイトの利用ルールのページ。著作者、転載・複製・再配布の禁止、AIによる学習・複製の禁止、問い合わせ先をパネルに分けて書いている。Nothing風の黒地・ドットグリッド・赤のアクセントのデザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@300..900&family=DM+Mono:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- ページを増やすときは、このファイルを複製して main の中身を書き換え、assets/site.js の NAV に1行足す -->
+<style>
+.doc p,.doc li{font-family:var(--f-jp);font-size:14px;line-height:1.9}
+.doc ul{list-style:none}
+.doc li{padding:9px 0 9px 18px;border-bottom:1px solid var(--line-soft);position:relative}
+.doc li::before{content:"";position:absolute;left:0;top:19px;width:5px;height:5px;background:var(--fg-dim)}
+.doc .val{font-family:var(--f-mono)}
+.tmp{font-family:var(--f-jp);font-size:12px;color:var(--fg-dim);border:1px dashed var(--line);padding:10px 14px;margin-bottom:16px}
+</style>
+<main class="doc">
+  <div class="view-head"><h1>このサイトについて</h1><span class="tag">about</span></div>
+  <p class="view-sub">rules ／ contact</p>
+
+  <section class="panel">
+    <div class="sect-title">book</div>
+    <p>「教養の麓-生物」は、生物を初めて学ぶ方から深く学びたい方を対象として書いている自作の参考書です。田形が祥間と影山とは別のメンバーとサークルで書いた内容を、他2名の助けを得ながらブラッシュアップした内容となっております。作成の経緯としてはサークルで作成していたものが使っていたツールの著作権の関係で揉め、自由に使えなくなったことから始まりました。本編15冊と、辞書やまとめの付録4冊からなります。作成には一部（単語の注釈など）AIを用いており、主にClaudeを使わさせていただきました。</p>
+  </section>
+
+  <section class="panel">
+    <div class="sect-title">copyright</div>
+    <p>本書の著作権は <span class="val" data-site="author"></span> に帰属します。各PDFには、著作者を示す情報が埋め込まれています。</p>
+  </section>
+
+  <section class="panel">
+    <div class="sect-title">rules</div>
+    <ul>
+      <li>本書は生物学を多くの人に広く、深く、端的に分かってもらうために作成したものです。</li>
+      <li>個人の学習はもちろん講義や授業に用いていただいて結構です。</li>
+      <li>無断での転載・複製・再配布・販売を禁じます。</li>
+      <li>本書の全部または一部を、AIの学習データとして使うこと、AIに読み込ませて複製・再構成することを禁じます。</li>
+      <li>このページやそのURL、PDFまたはこれらに準ずる情報により読者に不利益が生じても一切責任を取りません。</li>
+      <li>それとは別に、筆者らの大いなる勘違いで読者に誤解を与えてしまった場合、誠にごめんなさい。</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="sect-title">contact</div>
+    <p>内容の誤りや質問は、こちらへお送りください。</p>
+    <p class="val" data-site="contact"></p>
+  </section>
+</main>
+
+<script src="assets/books.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{ for (const el of document.querySelectorAll("[data-site]")) el.textContent = SITE[el.dataset.site] || ""; }
+</script>
+</body>
+</html>
