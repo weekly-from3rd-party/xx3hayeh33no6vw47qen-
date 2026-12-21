@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noai,noimageai">
+<title>教養の麓-生物｜本棚</title>
+<meta name="claude:search" content="自作の生物参考書「教養の麓-生物」全15冊と付録4冊を公開するサイトのトップページ。本編と付録の2段の本棚にドット調の表紙が並び、表紙を押すと各冊の目次とPDFのページへ進む。Nothing風の黒地・ドットグリッド・赤のアクセントのデザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@300..900&family=DM+Mono:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<style>
+.hero{margin-bottom:16px}
+.hero .panel{margin-top:0}
+.hero .lead{font-family:var(--f-jp);font-size:14px;line-height:1.9;color:var(--fg-dim)}
+.notice{margin-top:14px;font-family:var(--f-jp);font-size:12px;color:var(--fg-faint)}
+.shelf-sub{font-family:var(--f-jp);font-size:12px;color:var(--fg-dim);margin:-6px 0 16px}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px;list-style:none}
+.books a{display:block;text-decoration:none;border:1px solid var(--line-soft);padding:10px;background:var(--bg);transition:border-color .15s}
+.books a:hover,.books a:focus-visible{border-color:var(--accent);outline:none}
+.books .row{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+.books .no{font:600 13px var(--f-disp);color:var(--accent);letter-spacing:0.08em}
+.books .st{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-faint)}
+.books .st.ok{color:var(--fg)}
+.books .t{display:block;font:500 14px/1.4 var(--f-jp);margin-top:2px}
+@media(max-width:600px){.books{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+</style>
+<main>
+  <div class="view-head"><h1>教養の麓-生物</h1><span class="tag">shelf</span></div>
+  <p class="view-sub">biology reference ／ 15 books + 4 appendices</p>
+
+  <section class="hero">
+    <div class="panel">
+      <div class="sect-title">about this book</div>
+      <p class="lead" data-site="intro"></p>
+      <p class="notice" data-site="notice"></p>
+    </div>
+  </section>
+
+  <div id="shelves"></div>
+</main>
+
+<script src="assets/books.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+  const pad = n => String(n).padStart(2, "0");
+  const no = b => b.vol === "furoku" ? `ap.${pad(b.n - 15)}` : `ch.${pad(b.n)}`;
+  for (const el of document.querySelectorAll("[data-site]")) { el.textContent = SITE[el.dataset.site] || ""; if (!el.textContent) el.hidden = true; }
+  document.getElementById("shelves").innerHTML = VOLUMES.map(v => {
+    const list = BOOKS.filter(b => b.vol === v.id);
+    return `<section class="panel" id="${v.id}">
+      <div class="sect-title">${esc(v.id)} ／ ${no(list[0])}–${no(list[list.length - 1]).slice(3)}</div>
+      <div class="view-head" style="margin-bottom:12px"><h1 style="font-size:24px">${esc(v.name)}</h1><span class="tag">${esc(v.level)}</span></div>
+      <p class="shelf-sub">${esc(v.theme)}</p>
+      <ul class="books">${list.map(b => `<li><a href="book.html#ch${pad(b.n)}">
+        <div class="cover">${coverHTML(b)}</div>
+        <div class="row"><span class="no">${no(b)}</span><span class="st${b.pdf ? " ok" : ""}">${b.pdf ? "pdf" : "soon"}</span></div>
+        <span class="t">${esc(b.title)}</span></a></li>`).join("")}</ul>
+    </section>`;
+  }).join("");
+}
+</script>
+</body>
+</html>

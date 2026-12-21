@@ -1,0 +1,10 @@
+# Cloudflare Pages の応答ヘッダー（全ページ共通）
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive, noai, noimageai
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+
+# PDFはキャッシュさせすぎない（差し替えをすぐ反映させるため）
+/pdf/*
+  Cache-Control: private, max-age=3600

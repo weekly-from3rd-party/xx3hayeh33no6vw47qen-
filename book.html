@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noai,noimageai">
+<title>教養の麓-生物｜各冊</title>
+<meta name="claude:search" content="参考書「教養の麓-生物」の各冊のページ。表紙、章、キャンベル生物学の対応章、主な内容の目次、PDFを開くボタン、前後の冊への移動がある。Nothing風の黒地・ドットグリッド・赤のアクセントのデザイン。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@300..900&family=DM+Mono:wght@300;400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<style>
+.book{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;align-items:start}
+.book .cover{border:0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-family:var(--f-jp);font-size:13px}
+.facts dt{font-family:var(--f-mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg-dim);padding-top:3px}
+.toc{list-style:none;border-top:1px solid var(--line-soft)}
+.toc li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-soft);font-family:var(--f-jp);font-size:14px}
+.toc .i{font:600 13px var(--f-disp);color:var(--fg-faint);width:24px;flex:none;padding-top:2px}
+.actions{margin-top:18px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);padding:12px 14px;background:var(--bg-1)}
+.pager a:hover{border-color:var(--fg)}
+.pager .k{display:block;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg-dim)}
+.pager .v{font-family:var(--f-jp);font-size:13px}
+.pager .next{text-align:right;grid-column:2}
+@media(max-width:700px){.book{grid-template-columns:minmax(0,1fr)}.book>.panel:first-child{max-width:240px}}
+</style>
+<main id="book"></main>
+
+<script src="assets/books.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+  const el = document.getElementById("book");
+  const foot = el.querySelector(".site-footer");
+  const body = document.createElement("div");
+  el.insertBefore(body, foot);
+  const pad = n => String(n).padStart(2, "0");
+  const no = b => b.vol === "furoku" ? `ap.${pad(b.n - 15)}` : `ch.${pad(b.n)}`;
+  function render() {
+    const n = parseInt((location.hash.match(/ch(\d+)/) || [])[1], 10);
+    const b = BOOKS.find(x => x.n === n);
+    if (!b) {
+      body.innerHTML = `<div class="view-head"><h1>見つかりません</h1><span class="tag">404</span></div>
+        <a class="btn" href="index.html">本棚へ戻る</a>`;
+      return;
+    }
+    const v = VOLUMES.find(x => x.id === b.vol);
+    const prev = BOOKS.find(x => x.n === n - 1), next = BOOKS.find(x => x.n === n + 1);
+    document.title = `${b.vol === "furoku" ? "" : `第${b.n}章 `}${b.title}｜教養の麓-生物`;
+    body.innerHTML = `
+      <div class="view-head"><h1>${esc(b.title)}</h1><span class="tag">${no(b)}</span></div>
+      <p class="view-sub">${esc(v.id)} ／ ${esc(v.name)}</p>
+      <article class="book">
+        <div class="panel"><div class="cover">${coverHTML(b)}</div></div>
+        <div>
+          <div class="panel">
+            <div class="sect-title">info</div>
+            <dl class="facts"><dt>level</dt><dd>${esc(v.name)}｜${esc(v.level)}（${esc(v.theme)}）</dd>
+              <dt>campbell</dt><dd>${esc(b.campbell)}</dd></dl>
+            ${b.pdf ? `<div class="actions"><a class="btn btn-accent" href="read.html#${esc(b.pdf.replace(/^.*\//, "").replace(/\.pdf$/, ""))}">read（見開きで読む）</a> <a class="btn" href="${esc(b.pdf)}" target="_blank" rel="noopener">open pdf</a></div>` : ""}
+          </div>
+          <div class="panel">
+            <div class="sect-title">contents</div>
+            <ol class="toc">${b.toc.map((t, i) => `<li><span class="i">${pad(i + 1)}</span><span>${esc(t)}</span></li>`).join("")}</ol>
+            <div class="actions">${b.pdf
+              ? `<a class="btn btn-accent" href="read.html#${esc(b.pdf.replace(/^.*\//, "").replace(/\.pdf$/, ""))}">read</a> <a class="btn" href="${esc(b.pdf)}" target="_blank" rel="noopener">open pdf</a>`
+              : `<span class="btn" aria-disabled="true">pdf coming soon</span>`}</div>
+          </div>
+        </div>
+      </article>
+      <nav class="pager">
+        ${prev ? `<a href="#ch${pad(prev.n)}"><span class="k">← ${no(prev)}</span><span class="v">${esc(prev.title)}</span></a>` : ""}
+        ${next ? `<a class="next" href="#ch${pad(next.n)}"><span class="k">${no(next)} →</span><span class="v">${esc(next.title)}</span></a>` : ""}
+      </nav>`;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", render);
+  render();
+}
+</script>
+</body>
+</html>
