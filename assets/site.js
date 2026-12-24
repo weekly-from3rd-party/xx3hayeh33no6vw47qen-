@@ -14,7 +14,8 @@ window.SITE = {
 
 window.NAV = [
   { href: "index.html", label: "shelf", jp: "本棚" },
-  { href: "about.html", label: "about", jp: "概要" }
+  { href: "about.html", label: "about", jp: "概要" },
+  { href: "references.html", label: "references", jp: "参考文献" }
   // 例：{ href: "news.html", label: "news", jp: "お知らせ" }
 ];
 

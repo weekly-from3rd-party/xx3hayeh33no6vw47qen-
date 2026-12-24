@@ -10,6 +10,7 @@ GitHub Pages で公開している静的サイト（読む人の限定はなし�
 | `index.html` | 本棚（16冊を3段で表示） |
 | `book.html` | 各冊のページ（`book.html#ch01` 〜 `#ch16`） |
 | `about.html` | このサイトについて・利用ルール・問い合わせ |
+| `references.html` | 参考文献（書籍と、冊ごとの論文・報告書） |
 | `404.html` | 見つからないとき |
 | `assets/books.js` | **本のデータ**。題名・目次・表紙・PDFはここだけ直せばよい |
 | `assets/site.js` | 共通のヘッダー・フッター、執筆者名・問い合わせ先（`SITE`）、メニュー（`NAV`） |

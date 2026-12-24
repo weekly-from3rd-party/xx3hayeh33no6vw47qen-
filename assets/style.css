@@ -16,7 +16,7 @@
   --f-disp:'Doto','Noto Sans JP',monospace;
   --f-mono:'DM Mono','Noto Sans JP',monospace;
   --f-jp:'Noto Sans JP',sans-serif;
-  --nav-w:230px;
+  --nav-w:252px;
 }
 @media (prefers-color-scheme:light){:root{
   --bg:#ffffff; --bg-1:#f4f4f4; --bg-2:#e9e9e9;
@@ -50,7 +50,7 @@ a{color:inherit}
 .nav-item{display:flex;align-items:center;gap:14px;width:100%;padding:13px 22px;color:var(--fg-dim);text-decoration:none;position:relative}
 .nav-item .idx{font-family:var(--f-disp);font-size:12px;color:var(--fg-faint);width:26px}
 .nav-item .lbl{font-family:var(--f-disp);letter-spacing:0.1em;font-size:15px;text-transform:lowercase;font-weight:600}
-.nav-item .jp{font-size:11px;color:var(--fg-faint);margin-left:auto}
+.nav-item .jp{font-size:11px;color:var(--fg-faint);margin-left:auto;white-space:nowrap}
 .nav-item:hover,.nav-item.active{color:var(--fg)}
 .nav-item.active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--accent)}
 .nav-item.active .idx{color:var(--accent)}
